@@ -1,0 +1,79 @@
+AURA COSMÉTICOS
+Tienda y sistema de muestra
+
+ABRIR EN LA COMPUTADORA
+Abre index.html con un navegador moderno como Edge Chrome o Firefox
+Mantén index.html style.css y app.js dentro de la misma carpeta
+No necesitas instalar paquetes ni configurar un servidor
+
+QUÉ INCLUYE
+Catálogo con ocho productos ficticios y precios en quetzales
+Búsqueda por nombre o código y filtro por categoría
+Área de empleados con inventario y ventas simuladas
+Entradas de mercancía y compra sugerida por proveedor
+Historial de movimientos y resumen de ventas
+Mensajes de validación junto a cada campo
+Contacto simulado y enlace real opcional de WhatsApp
+
+DATOS SIMULADOS
+No utiliza base de datos ni servicios de servidor
+El navegador guarda los cambios localmente mediante localStorage
+Cada navegador conserva su propia muestra
+Las pestañas abiertas en el mismo origen actualizan sus datos al detectar cambios
+Si el navegador bloquea ese almacenamiento la muestra funciona en memoria hasta cerrar o recargar
+El botón Restablecer muestra recupera las existencias iniciales y borra los movimientos y el número guardado
+El área de empleados es demostrativa y no representa una cuenta protegida
+
+PRUEBA RÁPIDA
+Entra a Área de empleados y luego a Entrar a la muestra
+Abre Ventas
+Escribe COS001 y una cantidad de 2
+Confirma la venta para pasar de 12 a 10 unidades
+Abre Proveedores y registra una entrada de COS001 con cantidad 5
+Las existencias pasarán a 15
+Revisa COS002 para ver una compra sugerida de 15 unidades
+Vuelve a la tienda y consulta un producto
+Pulsa Simular contacto para probar el flujo sin enviar mensajes
+
+VALIDACIONES
+Código obligatorio que debe existir en el catálogo
+Se aceptan códigos escritos en minúsculas y espacios al inicio o al final
+Cantidad obligatoria y entera de 1 a 9999
+Rechazo de ventas que superan las existencias disponibles
+Existencias nunca negativas y con máximo de 99999 unidades
+Los datos guardados se comprueban al recuperarlos
+Si están dañados se recupera el catálogo ficticio
+Número opcional con código de país y entre 8 y 15 dígitos
+No se aceptan letras espacios signo + ni cero inicial en el número
+Deja el número vacío y guarda para desactivar el contacto real
+
+LECTOR DE CÓDIGOS
+Compatible con lectores que escriben como teclado
+Coloca el cursor en Código del producto antes de escanear
+El Enter del lector mueve el foco a Cantidad sin registrar la venta
+Para probarlo sin lector escribe COS001 y pulsa Enter
+La venta se registra al confirmar el formulario
+
+SUBIR A GITHUB PAGES
+Sube el contenido de esta carpeta a la raíz del repositorio
+El archivo index.html debe quedar en la raíz de la fuente que elijas publicar
+Incluye style.css app.js y el archivo vacío .nojekyll
+No subas únicamente la carpeta contenedora ni el ZIP sin extraer
+En Settings y luego Pages configura la publicación desde tu rama y la carpeta raíz
+Cuando termine la publicación GitHub mostrará la dirección del sitio
+Las rutas son relativas y funcionan también si el sitio se publica bajo el nombre del repositorio
+
+Guía oficial
+https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+
+ARCHIVOS
+index.html contiene la estructura
+style.css contiene el diseño
+app.js contiene los datos y las validaciones
+.nojekyll permite publicar directamente los archivos estáticos
+LEEME.txt contiene esta guía
+
+PERSONALIZAR
+Edita el arreglo seed al inicio de app.js para cambiar los productos de ejemplo
+Después de cambiar ese catálogo restablece la muestra desde el panel
+Los envases se dibujan con CSS y no requieren imágenes externas

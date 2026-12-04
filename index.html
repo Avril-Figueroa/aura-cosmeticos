@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Cosméticos | Tienda y sistema</title>
+<meta name="description" content="Muestra de tienda de cosméticos conectada al inventario y ventas">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>Activa JavaScript en tu navegador para usar la tienda y el sistema de muestra</noscript>
+<div class="demo">MUESTRA ACADÉMICA <span>Productos y precios de ejemplo</span>
+</div>
+<header>
+<a class="brand" href="#tienda">aura<span>COSMÉTICOS</span>
+</a>
+<nav aria-label="Navegación principal">
+<a href="#catalogo" id="catalogLink">Catálogo</a>
+<button id="teamBtn" class="plain">Área de empleados</button>
+<button class="outline" id="contactBtn">Contacto por WhatsApp</button>
+</nav>
+</header>
+<main id="store">
+<section class="hero">
+<div>
+<p class="eyebrow">TU RUTINA COMIENZA AQUÍ</p>
+<h1>Belleza que va<br>contigo</h1>
+<p>Descubre tus favoritos de maquillaje y cuidado de la piel<br class="desktop"> Consulta la disponibilidad y recibe atención personal</p>
+<a href="#catalogo" class="btn">Explorar productos</a>
+<p class="small">Catálogo conectado con las existencias de la empresa</p>
+</div>
+<div class="hero-art" aria-label="Envases de cosméticos de muestra">
+<div class="halo">
+</div>
+<div class="bottle big">
+<span>AURA</span>
+<small>DAILY GLOW<br>SÉRUM FACIAL</small>
+</div>
+<div class="jar">
+<span>aura</span>
+<small>CREMA FACIAL</small>
+</div>
+<div class="lipstick">
+</div>
+<p>CUIDADO PERSONAL<br>EN CADA DETALLE</p>
+</div>
+</section>
+<section class="catalog" id="catalogo">
+<div class="section-head">
+<div>
+<p class="eyebrow">ELIGE TUS FAVORITOS</p>
+<h2>Nuestros productos</h2>
+</div>
+<p id="catalogCount">
+</p>
+</div>
+<div class="filters">
+<label class="search">Buscar producto<input id="search" maxlength="100" placeholder="Nombre o código">
+</label>
+<label>Categoría<select id="category">
+<option value="">Todas las categorías</option>
+<option>Cuidado facial</option>
+<option>Maquillaje</option>
+<option>Cuidado corporal</option>
+</select>
+</label>
+<label class="check">
+<input id="onlyAvailable" type="checkbox">Solo disponibles</label>
+</div>
+<div class="products" id="products">
+</div>
+</section>
+<section class="service">
+<h2>Atención de persona a persona</h2>
+<p>Elige un producto y consulta por WhatsApp<br>Un empleado confirma tu pedido y coordina la entrega</p>
+<button class="btn" id="contactBottom">Consultar por WhatsApp</button>
+</section>
+</main>
+<main id="staff" hidden>
+<div class="staff-head">
+<div>
+<p class="eyebrow">ÁREA DE EMPLEADOS</p>
+<h1>Control de la empresa</h1>
+<p>Inventario y catálogo conectados en esta muestra</p>
+</div>
+<button id="logout" class="outline">Volver a la tienda</button>
+</div>
+<p class="notice" id="storageNotice">Acceso de demostración sin contraseña real · Los cambios se guardan en este navegador</p>
+<div class="tabs" role="tablist">
+<button data-view="inventory" class="active" role="tab" aria-selected="true">Existencias</button>
+<button data-view="sales" role="tab" aria-selected="false">Ventas</button>
+<button data-view="suppliers" role="tab" aria-selected="false">Proveedores</button>
+<button data-view="settings" role="tab" aria-selected="false">Datos de contacto</button>
+</div>
+<div id="metrics" class="metrics">
+</div>
+<section id="inventory" class="staff-view">
+<div class="section-head">
+<h2>Inventario de productos</h2>
+<button id="reset" class="outline">Restablecer muestra</button>
+</div>
+<p>Un código identifica cada producto y su variante</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Código</th>
+<th>Precio</th>
+<th>Existencias</th>
+<th>Mínimo</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody id="inventoryRows">
+</tbody>
+</table>
+</div>
+</section>
+<section id="sales" class="staff-view" hidden>
+<h2>Registrar una venta</h2>
+<p>Escanea el código con un lector USB o escribe un código de la tabla<br>Al pulsar Enter en el código pasarás al campo de cantidad</p>
+<form id="saleForm" class="form-grid">
+<label>Código del producto<input id="saleCode" maxlength="20" spellcheck="false" required autocomplete="off" placeholder="Ejemplo COS001">
+</label>
+<label>Cantidad<input id="saleQty" type="number" min="1" max="9999" step="1" value="1" required>
+</label>
+<button class="btn" type="submit">Confirmar venta</button>
+</form>
+<button id="sampleCode" class="plain under">Usar código de ejemplo COS001</button>
+<p class="muted">Una consulta por WhatsApp no descuenta existencias<br>Solo la venta confirmada actualiza el catálogo</p>
+<h2>Historial de movimientos</h2>
+<div id="history">
+</div>
+</section>
+<section id="suppliers" class="staff-view" hidden>
+<h2>Necesidad de reposición</h2>
+<p>Se muestran los productos con existencias iguales o inferiores al mínimo</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Proveedor</th>
+<th>Existencias</th>
+<th>Meta</th>
+<th>Compra sugerida</th>
+</tr>
+</thead>
+<tbody id="supplierRows">
+</tbody>
+</table>
+</div>
+<h2>Registrar una entrada</h2>
+<p>Escanea el producto recibido y confirma la cantidad entregada por el proveedor</p>
+<form id="receiptForm" class="form-grid">
+<label>Código del producto<input id="receiptCode" maxlength="20" spellcheck="false" autocomplete="off" required placeholder="Ejemplo COS002">
+</label>
+<label>Cantidad recibida<input id="receiptQty" type="number" min="1" max="9999" step="1" value="5" required>
+</label>
+<button class="btn" type="submit">Confirmar entrada</button>
+</form>
+</section>
+<section id="settings" class="staff-view" hidden>
+<h2>Contacto de la empresa</h2>
+<p>Puedes probar el contacto simulado sin configurar un número<br>Agrega un número autorizado solo si deseas abrir WhatsApp real<br>Incluye el código de país y usa solo dígitos</p>
+<form id="settingsForm">
+<label>Número de WhatsApp<input id="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="Número de la empresa" pattern="[1-9][0-9]{7,14}">
+</label>
+<button class="btn" type="submit">Guardar número</button>
+</form>
+<p class="muted">Para desactivar el contacto real deja el campo vacío y guarda los cambios</p>
+</section>
+</main>
+<footer>
+<a class="brand" href="#tienda">aura<span>COSMÉTICOS</span>
+</a>
+<p>Proyecto de tienda en línea y control empresarial<br>Muestra para exposición de cuatro integrantes</p>
+</footer>
+<dialog id="contactDialog" aria-labelledby="contactTitle">
+<button class="close plain" id="closeDialog">Cerrar</button>
+<p class="eyebrow">CONTACTO DIRECTO</p>
+<h2 id="contactTitle">Consulta por WhatsApp</h2>
+<p id="messagePreview">
+</p>
+<div id="whatsappAction">
+</div>
+</dialog>
+<dialog id="entryDialog" aria-labelledby="entryTitle">
+<p class="eyebrow">MUESTRA DEL SISTEMA</p>
+<h2 id="entryTitle">Área exclusiva para empleados</h2>
+<p>Este acceso permite explorar el panel con datos simulados<br>No necesitas usuario ni contraseña</p>
+<button class="btn" id="enterDemo">Entrar a la muestra</button>
+<button class="plain" id="cancelEntry">Cancelar</button>
+</dialog>
+<div id="toast" role="status" aria-live="polite">
+</div>
+<script src="app.js">
+</script>
+</body>
+</html>
